@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURALINK | Запись</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #03050B;
+            --bg-card: #0F111A;
+            --neon-cyan: #00F0FF;
+            --neon-magenta: #FF007F;
+            --neon-lime: #B9FF00;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-deep); color: white; }
+        .navbar { background: rgba(3,5,11,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--neon-cyan); }
+        .navbar-brand { background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+        .nav-link { color: #ccc !important; }
+        .btn-cyber { background: transparent; border: 2px solid var(--neon-cyan); color: var(--neon-cyan); padding: 10px 25px; clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%); transition: 0.3s; }
+        .btn-cyber:hover { background: var(--neon-cyan); color: #000; }
+        .form-card { background: var(--bg-card); border-radius: 30px; padding: 2rem; border: 1px solid rgba(0,240,255,0.3); }
+        .form-control { background: #1A1D2B; border: none; color: white; padding: 12px; border-radius: 15px; }
+        .form-control:focus { background: #22263A; border-color: var(--neon-magenta); box-shadow: 0 0 10px var(--neon-magenta); color: white; }
+        .info-block { background: rgba(255,0,127,0.1); border-left: 4px solid var(--neon-magenta); padding: 1rem; margin-bottom: 1rem; border-radius: 12px; }
+        footer { background: #020308; border-top: 2px solid var(--neon-magenta); margin-top: 4rem; padding: 2rem 0; }
+        .fab-button { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, var(--neon-magenta), #B900FF); border-radius: 50px; padding: 12px 28px; z-index: 1000; color: white; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <ul class="navbar-nav flex-row">
+            <li class="nav-item"><a class="nav-link" href="index.html">[Главная]</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">[О нас]</a></li>
+            <li class="nav-item"><a class="nav-link active" href="contact.html">[Контакты]</a></li>
+        </ul>
+        <a class="navbar-brand" href="index.html">✦ NEURALINK ✦</a>
+        <div style="width: 150px;"></div>
+    </div>
+</nav>
+
+<a href="contact.html" class="fab-button text-decoration-none"><i class="bi bi-joystick"></i> ЗАПИСЬ VR</a>
+
+<section class="container py-5 mt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">📡 ЗАПИСЬ НА VR-СЕАНС</h1>
+        <p>Оставь заявку — и мы подберём идеальный сценарий для тебя и твоей команды</p>
+        <span class="badge bg-info bg-opacity-25 text-info p-2">* Обязательные поля</span>
+    </div>
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <div class="form-card">
+                <h3 class="mb-4">🕹️ Форма бронирования</h3>
+                <form id="vrForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Имя *</label>
+                            <input type="text" class="form-control" id="name" required placeholder="Семён">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Телефон *</label>
+                            <input type="tel" class="form-control" id="phone" required placeholder="+7 (900) 123-45-67">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Количество человек</label>
+                            <select class="form-select" id="persons">
+                                <option>1 человек</option><option>2-4 человека</option><option>5-8 человек</option><option>9+ (корпоратив)</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Желаемая дата и время</label>
+                            <input type="datetime-local" class="form-control" id="datetime">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Какой сценарий интересен?</label>
+                            <textarea class="form-control" rows="3" placeholder="Зомби, гонки, квест..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="agree" required>
+                                <label class="form-check-label">Согласен на обработку данных *</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-cyber w-100 py-2"><i class="bi bi-send"></i> Отправить заявку</button>
+                        </div>
+                    </div>
+                </form>
+                <div id="successMsg" class="alert alert-success mt-3 d-none">✅ Заявка принята! Оператор свяжется с вами в течение 15 минут.</div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="info-block">
+                <i class="bi bi-geo-alt fs-2 text-info"></i>
+                <h4>Как добраться?</h4>
+                <p>📍 г. Томск, пр. Ленина 123, ТРЦ "Александровский", вход со стороны ул. Нахимова</p>
+                <p>🚌 Остановка "Дом печати" — 3 минуты пешком</p>
+            </div>
+            <div class="info-block">
+                <i class="bi bi-clock fs-2 text-warning"></i>
+                <h4>Режим работы</h4>
+                <p>ПН-ЧТ: 12:00 – 00:00<br>ПТ-ВС: 10:00 – 02:00</p>
+            </div>
+            <div class="info-block">
+                <i class="bi bi-cash-stack fs-2 text-success"></i>
+                <h4>Цены (группа 9013/2 — скидка 10%!)</h4>
+                <p>VR-квест (30 мин) — 800 ₽<br>Безлимит на час — 1500 ₽<br>Корпоратив (от 6 чел) — 5000 ₽/час</p>
+            </div>
+            <div class="text-center mt-4 p-3 rounded" style="background: #0F111A;">
+                <i class="bi bi-headset fs-3 text-info"></i>
+                <p class="mt-2">Связь по телефону: <strong>+7 (3822) 50-50-50</strong><br>Telegram: @neuralink_tomsk</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container text-center">
+        <p>© 2026 NEURALINK VR. Свириденко Семён Романович, 9013/2. Томск — город будущего!</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById('vrForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        if(!name || !phone) { alert("Заполните имя и телефон!"); return; }
+        document.getElementById('successMsg').classList.remove('d-none');
+        this.reset();
+        setTimeout(() => document.getElementById('successMsg').classList.add('d-none'), 4000);
+    });
+</script>
+</body>
+</html>

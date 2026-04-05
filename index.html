@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURALINK VR | Томск</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== КИБЕРПАНК ЦВЕТА ===== */
+        :root {
+            --bg-deep: #03050B;
+            --bg-card: #0F111A;
+            --neon-cyan: #00F0FF;
+            --neon-magenta: #FF007F;
+            --neon-lime: #B9FF00;
+            --glass-border: rgba(0, 240, 255, 0.3);
+            --text-dim: #A0A5C0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .tech-font {
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== АНИМАЦИИ ===== */
+        @keyframes glitch {
+            0% { text-shadow: -2px 0 var(--neon-magenta), 2px 0 var(--neon-cyan); }
+            50% { text-shadow: 2px 0 var(--neon-magenta), -2px 0 var(--neon-cyan); }
+            100% { text-shadow: -1px 0 var(--neon-magenta), 1px 0 var(--neon-cyan); }
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .glitch-text {
+            animation: glitch 0.3s infinite alternate;
+        }
+
+        /* ===== НАВБАР (ЛОГО ЦЕНТР, МЕНЮ СЛЕВА) ===== */
+        .navbar {
+            background: rgba(3, 5, 11, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--neon-cyan);
+            padding: 0.8rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #ccc !important;
+            font-weight: 500;
+            margin: 0 15px;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-cyan) !important;
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        /* ===== ПЛАВАЮЩАЯ КНОПКА (FAB) ===== */
+        .fab-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--neon-magenta), #B900FF);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-weight: 700;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+            transition: 0.3s;
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        .fab-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--neon-magenta);
+            color: white;
+        }
+
+        /* ===== ГЕРОЙ СЕКЦИЯ ===== */
+        .hero {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 50%, rgba(0,240,255,0.15) 0%, rgba(3,5,11,1) 80%),
+                        url('https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,240,255,0.05) 0px, rgba(0,240,255,0.05) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, var(--neon-cyan), var(--neon-lime));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ===== КАРТОЧКИ ИГР (GRID) ===== */
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(0,240,255,0.2);
+            transition: 0.4s;
+            height: 100%;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 20px 40px rgba(0,240,255,0.15);
+        }
+
+        .game-img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+            filter: grayscale(20%);
+            transition: 0.5s;
+        }
+
+        .game-card:hover .game-img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        /* ===== КАСТОМНЫЕ КНОПКИ ===== */
+        .btn-cyber {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            border-radius: 0px;
+            padding: 12px 32px;
+            font-weight: 700;
+            transition: 0.3s;
+            clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+        }
+
+        .btn-cyber:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-deep);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* ===== ПРЕИМУЩЕСТВА (FLEX) ===== */
+        .feature-flex {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .feature-item {
+            background: rgba(15, 17, 26, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            border-left: 3px solid var(--neon-magenta);
+            transition: 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+            background: #0F111A;
+        }
+
+        /* ===== ФУТЕР ===== */
+        footer {
+            background: #020308;
+            border-top: 2px solid var(--neon-magenta);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .navbar-brand { font-size: 1.2rem; }
+            .fab-button { padding: 10px 20px; font-size: 0.9rem; right: 15px; bottom: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ (ЛОГО ЦЕНТР, МЕНЮ СЛЕВА) -->
+<nav class="navbar">
+    <div class="container">
+        <ul class="navbar-nav flex-row">
+            <li class="nav-item"><a class="nav-link" href="index.html">[Главная]</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">[О нас]</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">[Контакты]</a></li>
+        </ul>
+        <a class="navbar-brand" href="index.html">✦ NEURALINK ✦</a>
+        <div style="width: 150px;"></div> <!-- баланс -->
+    </div>
+</nav>
+
+<!-- ПЛАВАЮЩАЯ КНОПКА ЗАПИСИ (FAB) -->
+<a href="contact.html" class="fab-button text-decoration-none">
+    <i class="bi bi-joystick"></i> ЗАПИСЬ VR
+</a>
+
+<!-- ГЕРОЙ -->
+<section class="hero">
+    <div class="container text-center position-relative">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="hero-title mb-4">ВОЙДИ В <span class="glitch-text">MATRIX</span></h1>
+                <p class="lead mb-4">Самая большая VR-арена в Томске. 1000+ кв.м киберпространства. Лазертаг, VR-квесты, киберспорт.</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="#games" class="btn btn-cyber"><i class="bi bi-eye"></i> Игры и сценарии</a>
+                    <a href="contact.html" class="btn btn-cyber" style="border-color: var(--neon-magenta); color: var(--neon-magenta);"><i class="bi bi-calendar-week"></i> Выбрать время</a>
+                </div>
+                <p class="mt-4 small text-muted">📍 г. Томск, пр. Ленина 123 | 🕹️ Работаем с 10:00 до 02:00</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ИГРЫ (GRID) -->
+<section id="games" class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold"><span style="color: var(--neon-lime);">#</span>VR-СЦЕНАРИИ</h2>
+            <p>Погружение 360° с тактильной обратной связью</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="game-card">
+                    <img src="https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=600" class="game-img" alt="zombie">
+                    <div class="p-4">
+                        <h4>ЗОМБИ-АПОКАЛИПСИС</h4>
+                        <p>Кооператив до 8 человек. Выживание в Токио.</p>
+                        <span class="badge bg-danger">NEW</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="game-card">
+                    <img src="https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg?auto=compress&cs=tinysrgb&w=600" class="game-img" alt="race">
+                    <div class="p-4">
+                        <h4>КИБЕР-ГОНКИ</h4>
+                        <p>Формула-1 в неоне. Полное кресло-симулятор.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="game-card">
+                    <img src="https://images.pexels.com/photos/3945317/pexels-photo-3945317.jpeg?auto=compress&cs=tinysrgb&w=600" class="game-img" alt="medieval">
+                    <div class="p-4">
+                        <h4>МЕЧИ И МАГИЯ</h4>
+                        <p>VR-ролевка с живыми движениями.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="game-card">
+                    <img src="https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=600" class="game-img" alt="escape">
+                    <div class="p-4">
+                        <h4>ESCAPE ROOM VR</h4>
+                        <p>Командные квесты с решением загадок.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a href="contact.html" class="btn btn-cyber btn-lg">Забронировать сеанс →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА (FLEX) -->
+<section class="py-5 bg-black bg-opacity-50">
+    <div class="container">
+        <h2 class="text-center mb-5 display-5">Почему <span style="color: var(--neon-magenta);">тысячи</span> выбирают нас?</h2>
+        <div class="feature-flex">
+            <div class="feature-item">
+                <i class="bi bi-gpu-card fs-1" style="color: var(--neon-cyan);"></i>
+                <h4 class="mt-3">RTX 4090</h4>
+                <p>Максимальная графика без лагов</p>
+            </div>
+            <div class="feature-item">
+                <i class="bi bi-people fs-1" style="color: var(--neon-lime);"></i>
+                <h4 class="mt-3">Команды до 10 чел</h4>
+                <p>Корпоративы и дни рождения</p>
+            </div>
+            <div class="feature-item">
+                <i class="bi bi-cup-straw fs-1" style="color: var(--neon-magenta);"></i>
+                <h4 class="mt-3">Кибер-бар</h4>
+                <p>Напитки, пицца, зона отдыха</p>
+            </div>
+            <div class="feature-item">
+                <i class="bi bi-shield-shaded fs-1" style="color: var(--neon-cyan);"></i>
+                <h4 class="mt-3">Стерилизация</h4>
+                <p>Шлемы и контроллеры после каждого</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ОТЗЫВЫ С КАРУСЕЛЬЮ BOOTSTRAP -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Кибер-отзывы ★</h2>
+        <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="bg-dark p-5 text-center rounded-4" style="background: var(--bg-card) !important;">
+                        <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+                        <p class="mt-3 fs-5">"Лучший VR в Томске! Проходили зомби-квест — адреналин зашкаливал. Очень реалистично!"</p>
+                        <p class="text-info">— Семён Свириденко, 9013/2</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="bg-dark p-5 text-center rounded-4" style="background: var(--bg-card) !important;">
+                        <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-half text-warning"></i>
+                        <p class="mt-3 fs-5">"Отличное место для компании. Цены адекватные, техника топ. Вернёмся!"</p>
+                        <p class="text-info">— Артём, ТПУ</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" style="background-color: var(--neon-magenta); border-radius: 50%;"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" style="background-color: var(--neon-magenta); border-radius: 50%;"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h3 class="h4">✦ NEURALINK VR</h3>
+                <p>Студент Свириденко С.Р.<br>Группа 9013/2</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Навигация</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="text-light text-decoration-none">Главная</a></li>
+                    <li><a href="about.html" class="text-light text-decoration-none">О нас</a></li>
+                    <li><a href="contact.html" class="text-light text-decoration-none">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Контакты</h5>
+                <p><i class="bi bi-geo-alt"></i> г. Томск, пр. Ленина 123<br>ТРЦ "Александровский", 2 этаж</p>
+                <p><i class="bi bi-telephone"></i> +7 (3822) 50-50-50<br><i class="bi bi-envelope"></i> info@neuralink70.ru</p>
+            </div>
+        </div>
+        <hr class="mt-4" style="border-color: var(--neon-cyan);">
+        <p class="text-center small">© 2026 NEURALINK VR — Первая киберспортивная арена в Томске. Работа студента Свириденко С.Р. 9013/2</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Плавная прокрутка
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+    // Анимация навбара
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('.navbar');
+        if(window.scrollY > 100) nav.style.background = 'rgba(3, 5, 11, 0.98)';
+        else nav.style.background = 'rgba(3, 5, 11, 0.85)';
+    });
+</script>
+</body>
+</html>
